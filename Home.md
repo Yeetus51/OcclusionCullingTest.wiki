@@ -73,24 +73,30 @@ Scenario 3, however, only includes tests 2 and 3. The results of these tests wil
 
 
 ## Results
-**S1 Test 1:**
-We can see that the poly count has almost no impact on the FPS. This is because of the limited number of objects. The proformance bottleneck is somewhere else in the pipeline. 
-![S1_T1](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/S1_T1.png)
+**Graph Analysis**
+
+_Reading the graph_: Each graph has one X Axis Time (sec) which stays consistent through out the tests, 30 seconds each test. And Two Y Axis. The Y Axis on the left side reffers to the FPS values, and only FPS value may be read using the left side gridlines. The Y Axis on the right side reffers to the Triangle count on screen, its important to note that the values increase from top to bottom, this is done to find correlation easier via observation. Its also important to note that the right side Y Axis in most test is a logarithmic scale and that the numbers are to be multiplied by a thousand. This is done because the occlusion culling has drastic effects on the poly count, it helps us visualize the data. 
 
 
 **S1 Test 1:**
-We can see that the poly count has almost no impact on the FPS. This is because of the limited number of objects. The proformance bottleneck is somewhere else in the pipeline. 
-![S1_T1](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/S1_T1.png)
+We can see that the poly count has almost no impact on the FPS. This is because of the limited number of objects. The proformance bottleneck is somewhere else in the pipeline. This test was conducted to gather data on the peak proformance of my machine. 
+![S1_T1](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/IndoorsNoModels.png)
+
+
+**S1 Test 2:**
+This case is rather the best case scinario for occlusion culling. From the Graph we can deduce that we gained about 300 fps from enabeling occlusion culling. 
+![S1_T1](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/IndoorsLowPolyModels.png)
+Thanks to the big walls in the scenes that cull the entire scene behind it, we are able to cut down the poly count from about 800 thousand to 30 thousand triangles.  
 
 
 **S1 Test 1:**
 We can see that the poly count has almost no impact on the FPS. This is because of the limited number of objects. The proformance bottleneck is somewhere else in the pipeline. 
-![S1_T1](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/S1_T1.png)
+![S1_T1](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/IndoorsNoModels.png)
 
 
 **S1 Test 1:**
 We can see that the poly count has almost no impact on the FPS. This is because of the limited number of objects. The proformance bottleneck is somewhere else in the pipeline. 
-![S1_T1](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/S1_T1.png)
+![S1_T1](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/IndoorsNoModels.png)
 
 
 
