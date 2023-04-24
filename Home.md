@@ -19,8 +19,6 @@ Edited this page today · 1 revision
 - Conclusion
 - Resources
 
-Clone this wiki locally: `https://github.com/YourUsername/Unity-Occlusion-Culling.wiki.git`
-
 ## Introduction
 Occlusion culling is an optimization technique that prevents Unity from rendering GameObjects hidden from view by other objects. While Cameras already perform frustum culling to exclude Renderers outside their view, occlusion culling eliminates the additional rendering operations for those obscured by nearer objects. This saves both CPU and GPU time, especially in GPU-bound projects with overdraw.
 
