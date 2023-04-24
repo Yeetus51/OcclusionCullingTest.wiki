@@ -1,6 +1,6 @@
+
 # Unity Occlusion Culling GitHub Wiki
 
-![Unity Occlusion Culling Banner](banner_image_placeholder.jpg)
 
 ## Home
 Edited this page today · 1 revision
@@ -28,32 +28,27 @@ The process involves baking data in the Unity Editor to determine a Camera's vis
 
 In this article, we will explore various scenarios to evaluate the effectiveness of occlusion culling and its impact on performance optimization.
 
-![Occlusion Culling Example](occlusion_culling_example_placeholder.jpg)
 
 ## Unity Culling explained
 
 Occlusion Culling is a technique used in computer graphics to optimize rendering by removing objects that are not visible to the camera. This can significantly improve performance by reducing the number of draw calls and the amount of geometry that needs to be processed by the GPU.
 
-![Occlusion Culling Diagram](occlusion_culling_diagram_placeholder.jpg)
 
 
 ## Unity Frustum Culling
 
 Frustum culling, on the other hand, removes objects that are outside the camera's field of view, meaning they are not visible on screen. It does not consider whether an object is hidden by other objects.
 
-![Unity Occlusion Culling Settings](unity_occlusion_culling_settings_placeholder.jpg)
 
 ## Unity Occlusion Culling
 
 Occlusion culling removes objects that are hidden behind other objects, which helps save resources by not rendering these hidden objects. Unity uses a component called Umbra to handle occlusion culling. In the editor, Umbra processes the game scene and creates a simplified version that helps determine what should be visible during gameplay. At runtime, Umbra uses this simplified version to test if objects should be visible or not. This process is conservative, ensuring that objects are never incorrectly considered invisible, although sometimes objects might be thought to be visible when they aren't.
 
-![Unity Occlusion Culling Settings](unity_occlusion_culling_settings_placeholder.jpg)
 
 ## Occlusion Culling Settings
 
 To balance the trade-offs between accuracy, processing time, and data size for occlusion culling, you can adjust a few parameters. These include the smallest hole (how detailed the input is), smallest occluder (how detailed the output is), and backface threshold (optimization for the amount of data). Tweaking these parameters helps achieve the best results for occlusion culling in different game scenarios.
 
-![Occlusion Culling Settings Panel](occlusion_culling_settings_panel_placeholder.jpg)
 
 ## Testing
 In order to thoroughly assess the performance of occlusion culling, we conducted a series of tests across three distinct scenarios. Each scenario was designed to represent a different type of game environment, and data was collected every 0.5 seconds using Unity. The collected data included cumulative frame count, FPS (running average of 10 frames), visible triangle count on screen, and time.
@@ -75,13 +70,31 @@ For S1 and S2, there were eight tests in total, which can be divided into four p
 
 Scenario 3, however, only includes tests 2 and 3. The results of these tests will help us gain a better understanding of the effectiveness of occlusion culling in various game environments and situations.
 
-![Testing Occlusion Culling](testing_occlusion_culling_placeholder.jpg)
 
 
 ## Results
+**S1 Test 1:**
+We can see that the poly count has almost no impact on the FPS. This is because of the limited number of objects. The proformance bottleneck is somewhere else in the pipeline. 
+![S1_T1](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/S1_T1.png)
 
 
-![Occlusion Culling Results](occlusion_culling_results_placeholder.jpg)
+**S1 Test 1:**
+We can see that the poly count has almost no impact on the FPS. This is because of the limited number of objects. The proformance bottleneck is somewhere else in the pipeline. 
+![S1_T1](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/S1_T1.png)
+
+
+**S1 Test 1:**
+We can see that the poly count has almost no impact on the FPS. This is because of the limited number of objects. The proformance bottleneck is somewhere else in the pipeline. 
+![S1_T1](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/S1_T1.png)
+
+
+**S1 Test 1:**
+We can see that the poly count has almost no impact on the FPS. This is because of the limited number of objects. The proformance bottleneck is somewhere else in the pipeline. 
+![S1_T1](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/S1_T1.png)
+
+
+
+
 
 ## Conclusion
 
