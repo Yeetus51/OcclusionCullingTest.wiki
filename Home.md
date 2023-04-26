@@ -84,7 +84,7 @@ We can see that the poly count has almost no impact on the FPS. This is because 
 
 **S1 Test 2:**
 This case is rather the best-case scenario for occlusion culling. From the Graph, we can deduce that when triangle count increases, we see a more significant performance decrease when not culling. Around 27 seconds, we see that the triangle count of the not culled scene is around 200 thousand triangles while the culled scene at the same time is only rendering about 7k triangles. This leads to an FPS increase of about 300fps for the culled scene. Also, we can make a small observation, when the triangle count of culling and no culling is close or equal, the no culling fps will be higher. We notice a small example of this at t=15. This is only a couple of data points, we have to test further to draw concrete conclusions.
-![S1_T1](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/IndoorsLowPolyModelsV2.png)
+![S1_T2](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/IndoorsLowPolyModelsV2.png)
 Thanks to the big walls in the scenes that cull the entire scene behind it, we are able to cut down the poly count at most from about 150k tris to 2k tris.
 
 **S1 Test 3:**
@@ -92,7 +92,7 @@ In this case, we have similar results with a different magnitude. No need to dis
 
 **S1 Test 4:**
 Similarly, there is only magnitude changes with this change. It's about the same as Test2 but this time the average fps is lower and the culling can now cull way more polygons, in the magnitudes of 50 million triangles.
-![S1_T1](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/IndoorsHighPolyModels.png)
+![S1_T4](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/IndoorsHighPolyModels.png)
 
 ## Mini Conclusion
 In this scenario where the scene consists of large walls that could hide out many objects, it seems that occlusion culling proves to be rather useful in increasing performance.
@@ -102,18 +102,25 @@ In this scenario where the scene consists of large walls that could hide out man
 **S2 Test 3:**
 In this scenario, the objects are all around us, so there are no objects that will ever be occluded by another object. This way we can have the triangle count to be the same between both the scene, culling and no culling. And we notice the behavior that we previously noticed on S1Test2 at t=15, when there is no difference in poly count between the two scenes then the scene without culling will be more performant. This is because the machine still has to calculate visibility based on the bake map, whereas without culling it will draw everything in the view screen, and thus it has the chance to skip extra calculations.
 Another small observation we can notice is that the difference of FPS between the scenes is dependent on the poly count. The higher the poly count, the less the difference. Though this observation only arises by coincidence, the test was not designed to find an answer for that. But S3 should give us a better insight into it.
-![S1_T1](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/OutsideMediumPolyModels.png)
+![S2_T4](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/OutsideMediumPolyModels.png)
 
 **S2 Test 4:**
 In this test, we notice there is no FPS difference between the scenes. There is a simple reason for this, the high poly model and its instance quantity are overwhelming the GPU so much that drawing the objects becomes the bottleneck and occlusion culling has no effect.
-![S1_T1](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/OutsideHighPolyModels.png)
+![S2_T4](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/OutsideHighPolyModels.png)
 
 ## Mini Conclusion
 In this scenario, we notice if the scene with many objects does not have any opportunity to perform occlusion culling, baking occlusion culling data will reduce performance.
 
 **S3 Test 3:**
 This graph answers most of our questions and some new observations can be done with it. Firstly, we can confirm that the higher the poly count on screen the smaller the performance difference will be between culling and no culling. And at one point there will be no difference because the performance will be limited by the GPU. In my case, that seems to happen when there are more than 40 Million polygons on screen. I notice for the first 3 seconds of the no culling scene the fps starts around 100 fps for it to increase up to 190 fps. This behavior is newly seen, further testing would be needed to draw a definitive conclusion about it or to classify it as an outlier.
-![S1_T1](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/SingleAngleMediumPolyModels.png)
+![S3_T3](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/SingleAngleMediumPolyModels.png)
+
+**All Results:** 
+In this graph we can deduce that in most cases on the Indoors scinario where Large walls occlude objects, we get more fps with occlusion culling turned on. Where as in the other open cases its not always more.
+
+![Comparison](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/Comparing%20Avg%20Fps%20of%20All%20scenes%20with%20state%20of%20Culling.png)
+
+
 
 ## Conclusion
 
