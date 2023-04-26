@@ -38,10 +38,13 @@ In order to thoroughly assess the performance of occlusion culling, we conducted
 
 
 **Scenario 1 (S1):** Indoors with large walls and many objects. The camera followed a fixed path.
+![Indoors_Cubes](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/Map_withCube.PNG)
 
 **Scenario 2 (S2):** Outdoors and surrounded by objects. The camera followed a fixed path.
+![Outdoors_Cubes](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/OutsideWalls.PNG)
 
 **Scenario 3 (S3):** Outdoors with objects all in front of the camera. The camera panned out to reveal more objects while following a fixed path.
+![Wall_Cubes](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/wall.PNG)
 
 Data was collected every 0.5 seconds from Unity, which included cumulative frame count, FPS (running average of 10 frames), triangle count visible on screen, and time. Each scenario had various tests with occlusion culling enabled and disabled.
 
@@ -49,8 +52,14 @@ For S1 and S2, there were eight tests in total, which can be divided into four p
 
 - Test 1. No objects, just occluders (to set a base reference)
 - Test 2. Low-poly objects (cube with 12 triangles).
+
+![Cube](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/cube.PNG)
 - Test 3. Medium-poly objects (Unity Sphere with 768 triangles).
+
+![Shpere](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/sphere.PNG)
 - Test 4. High-poly objects (Blender monkey model with 3936 triangles).
+
+![Shpere](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/monkey.PNG)
 
 Scenario 3, however, only includes tests 2 and 3. The results of these tests will help us gain a better understanding of the effectiveness of occlusion culling in various game environments and situations.
 
