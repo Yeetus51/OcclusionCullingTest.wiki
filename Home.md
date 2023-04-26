@@ -44,12 +44,15 @@ In order to thoroughly assess the performance of occlusion culling, we conducted
 
 
 **Scenario 1 (S1):** Indoors with large walls and many objects. The camera followed a fixed path.
+
 ![Indoors_Cubes](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/Map_withCube.PNG)
 
 **Scenario 2 (S2):** Outdoors and surrounded by objects. The camera followed a fixed path.
+
 ![Outdoors_Cubes](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/OutsideWalls.PNG)
 
 **Scenario 3 (S3):** Outdoors with objects all in front of the camera. The camera panned out to reveal more objects while following a fixed path.
+
 ![Wall_Cubes](https://github.com/Yeetus51/OcclusionCullingTest/blob/main/Graphs/wall.PNG)
 
 Data was collected every 0.5 seconds from Unity, which included cumulative frame count, FPS (running average of 10 frames), triangle count visible on screen, and time. Each scenario had various tests with occlusion culling enabled and disabled.
