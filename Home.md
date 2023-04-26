@@ -5,13 +5,13 @@ Edited this page today · 1 revision
 
 
 ## Introduction
-Occlusion culling is an optimization technique that prevents Unity from rendering GameObjects hidden from view by other objects. While Cameras already perform frustum culling to exclude Renderers outside their view, occlusion culling eliminates additional rendering operations for those obscured by nearer objects. This saves both CPU and GPU time, especially in GPU-bound projects with overdraw.
+[Occlusion culling](https://docs.unity3d.com/Manual/OcclusionCulling.html) is an optimization technique that prevents Unity from rendering GameObjects hidden from view by other objects. While Cameras already perform frustum culling to exclude Renderers outside their view, occlusion culling eliminates additional rendering operations for those obscured by nearer objects. This saves both CPU and GPU time, especially in GPU-bound projects with overdraw.
 
 Occlusion culling works best in Scenes with well-defined, small areas separated by solid GameObjects, such as rooms connected by corridors. Unity's built-in occlusion culling requires sufficient memory and is unsuitable for projects generating Scene geometry at runtime.
 
-The process involves baking data in the Unity Editor to determine a Camera's visibility at runtime. Unity divides the Scene into cells, generates visibility data, and merges cells to reduce data size. Cameras perform both frustum and occlusion culling when enabled. Unity utilizes the Umbra library for occlusion culling.
+The process involves baking data in the Unity Editor to determine a Camera's visibility at runtime. Unity divides the Scene into cells, generates visibility data, and merges cells to reduce data size. Cameras perform both frustum and occlusion culling when enabled. Unity utilizes the [Umbra library](https://blog.unity.com/technology/occlusion-culling-in-unity-4-3-the-basics) for occlusion culling.
 
-In this article, we will explore various scenarios to evaluate the effectiveness of occlusion culling and its impact on performance optimization.
+In this article, I will explore various scenarios to evaluate the effectiveness of occlusion culling and its impact on performance optimization.
 
 ## Unity Culling explained
 
@@ -21,16 +21,21 @@ Occlusion Culling is a technique used in computer graphics to optimize rendering
 
 Frustum culling, on the other hand, removes objects that are outside the camera's field of view, meaning they are not visible on screen. It does not consider whether an object is hidden by other objects.
 
+![Frustum Culling](https://docs.unity3d.com/uploads/Main/OcclusionFrustumCulling.jpg)
+
 ## Unity Occlusion Culling
 
 Occlusion culling removes objects that are hidden behind other objects, which helps save resources by not rendering these hidden objects. Unity uses a component called Umbra to handle occlusion culling. In the editor, Umbra processes the game scene and creates a simplified version that helps determine what should be visible during gameplay. At runtime, Umbra uses this simplified version to test if objects should be visible or not. This process is conservative, ensuring that objects are never incorrectly considered invisible, although sometimes objects might be thought to be visible when they aren't.
 
+![Occlusion Culling](https://docs.unity3d.com/uploads/Main/OcclusionFullCulling.jpg)
+
 ## Occlusion Culling Settings
 
-To balance the trade-offs between accuracy, processing time, and data size for occlusion culling, you can adjust a few parameters. These include the smallest hole (how detailed the input is), smallest occluder (how detailed the output is), and backface threshold (optimization for the amount of data). Tweaking these parameters helps achieve the best results for occlusion culling in different game scenarios.
+To balance the trade-offs between accuracy, processing time, and data size for occlusion culling, you can adjust a few parameters. These include the [smallest hole](https://blog.unity.com/technology/occlusion-culling-in-unity-4-3-the-basics) (how detailed the input is), [smallest occluder](https://blog.unity.com/technology/occlusion-culling-in-unity-4-3-the-basics) (how detailed the output is), and [backface threshold](https://blog.unity.com/technology/occlusion-culling-in-unity-4-3-the-basics) (optimization for the amount of data). Tweaking these parameters helps achieve the best results for occlusion culling in different game scenarios.
 
 ## Testing
 In order to thoroughly assess the performance of occlusion culling, we conducted a series of tests across three distinct scenarios. Each scenario was designed to represent a different type of game environment, and data was collected every 0.5 seconds using Unity. The collected data included cumulative frame count, FPS (running average of 10 frames), visible triangle count on screen, and time.
+
 
 **Scenario 1 (S1):** Indoors with large walls and many objects. The camera followed a fixed path.
 
